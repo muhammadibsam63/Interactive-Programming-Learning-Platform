@@ -1,4 +1,5 @@
 'use client';
+import { apiFetch } from '@/lib/api';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, Component } from 'react';
@@ -28,7 +29,7 @@ export function Nav() {
   useEffect(() => { setOpen(false); }, [path]);
   if (path.startsWith('/admin') || path.startsWith('/dashboard')) return null;
   const logout = async () => {
-    await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) }).catch(() => {});
+    await apiFetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) }).catch(() => {});
     update((s) => { s.user = null; });
     toast('Logged out. See you in the universe.');
     router.push('/');

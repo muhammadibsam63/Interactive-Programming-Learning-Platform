@@ -1,4 +1,5 @@
 'use client';
+import { apiFetch } from '@/lib/api';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
@@ -29,7 +30,7 @@ export default function AdminSection() {
       if (s.aiSettings) setAiForm(s.aiSettings);
       if (s.settings) setSettingsForm(s.settings);
     });
-    fetch('/api/health').then((r) => r.json()).then(setHealth).catch(() => {});
+    apiFetch('/api/health').then((r) => r.json()).then(setHealth).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => { setPage(1); setQ(''); }, [section]);

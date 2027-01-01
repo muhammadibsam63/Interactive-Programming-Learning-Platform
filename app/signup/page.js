@@ -1,4 +1,5 @@
 'use client';
+import { apiFetch } from '@/lib/api';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -26,7 +27,7 @@ export default function Signup() {
     if (Object.keys(er).length) { toast('Please fix the highlighted fields.', 'error'); return; }
     setBusy(true);
     try {
-      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const res = await apiFetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'signup', name: form.name, email: form.email, username: form.username, password: form.password }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Signup failed.');

@@ -1,4 +1,5 @@
 'use client';
+import { apiFetch } from '@/lib/api';
 import { useEffect, useRef, useState } from 'react';
 import { MODES } from '@/lib/tutor';
 import { useStore, update, toast } from '@/lib/store';
@@ -27,7 +28,7 @@ export default function AiMentor() {
   const convo = state.conversations.find((c) => c.id === activeId);
   const messages = convo ? convo.messages : localMsgs;
 
-  useEffect(() => { fetch('/api/ai').then((r) => r.json()).then((d) => setAiMode(d.mode)).catch(() => setAiMode('basic')); }, []);
+  useEffect(() => { apiFetch('/api/ai').then((r) => r.json()).then((d) => setAiMode(d.mode)).catch(() => setAiMode('basic')); }, []);
   useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' }); }, [messages, busy]);
 
   const persist = (msgs, titleSeed) => {
@@ -51,7 +52,7 @@ export default function AiMentor() {
     if (!activeId) setLocalMsgs(withUser); else persist(withUser, q);
     setBusy(true);
     try {
-      const res = await fetch('/api/ai', {
+      const res = await apiFetch('/api/ai', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: q, mode, history: messages.slice(-8) }),
       });

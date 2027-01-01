@@ -1,4 +1,5 @@
 'use client';
+import { apiFetch } from '@/lib/api';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import Shell from '@/components/Shell';
@@ -11,7 +12,7 @@ export default function AdminHome() {
   const [health, setHealth] = useState(null);
   useEffect(() => {
     update((s) => ensureAdmin(s));
-    fetch('/api/health').then((r) => r.json()).then(setHealth).catch(() => {});
+    apiFetch('/api/health').then((r) => r.json()).then(setHealth).catch(() => {});
   }, []);
   const a = state.adminData;
   const stats = a ? [

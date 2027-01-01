@@ -11,13 +11,17 @@ dashboard and a full admin control center.
 WhatsApp +92 322 8742404 · Instagram @muhammad_ibsam_09
 
 ## Stack
-Next.js (App Router, JavaScript) · React · Three.js · GSAP ScrollTrigger ·
-Monaco Editor · MongoDB/Mongoose (optional) · OpenRouter (optional) · Brevo (optional)
+Frontend: Next.js (App Router, JavaScript) · React · Three.js · GSAP · Monaco
+Backend: **Express in the separate `backend/` folder** (Node.js + Mongoose),
+deployed as its own API service; frontend calls it via `NEXT_PUBLIC_API_URL`.
+MongoDB/OpenRouter/Brevo optional with labelled demo mode.
 
 ## Run locally
 ```bash
 npm install
 npm run dev
+# backend (separate terminal)
+cd backend && npm install && npm run dev
 ```
 
 ## Environment variables (Vercel → Settings → Environment Variables)

@@ -1,4 +1,5 @@
 'use client';
+import { apiFetch } from '@/lib/api';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -62,7 +63,7 @@ export default function Learn() {
     const q = ask.trim() || `Explain "${lesson.title}" in simple words with an example`;
     setAsking(true); setAnswer('');
     try {
-      const res = await fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const res = await apiFetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: `In the lesson "${lesson.title}" (${course.title}): ${q}`, mode: 'teach' }) });
       const data = await res.json();
       setAnswer(data.reply || data.error || 'No answer received.');

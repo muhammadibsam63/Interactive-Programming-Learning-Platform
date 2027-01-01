@@ -1,4 +1,5 @@
 'use client';
+import { apiFetch } from '@/lib/api';
 import { useState } from 'react';
 import { PageHead } from '@/components/Cards';
 import { update, toast } from '@/lib/store';
@@ -18,7 +19,7 @@ export default function Contact() {
     if (Object.keys(er).length) { toast('Please fix the highlighted fields.', 'error'); return; }
     setBusy(true);
     try {
-      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
+      const res = await apiFetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Could not send.');
       update((s) => { s.contact.unshift({ ...form, at: new Date().toISOString(), status: 'open' }); });

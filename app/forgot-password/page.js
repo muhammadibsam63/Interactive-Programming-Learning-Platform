@@ -1,4 +1,5 @@
 'use client';
+import { apiFetch } from '@/lib/api';
 import Link from 'next/link';
 import { useState } from 'react';
 import AuthShell from '@/components/AuthShell';
@@ -12,7 +13,7 @@ export default function Forgot() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Enter a valid email address.', 'error'); return; }
     setBusy(true);
     try {
-      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const res = await apiFetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'forgot', email }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Request failed.');

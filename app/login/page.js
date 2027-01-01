@@ -1,4 +1,5 @@
 'use client';
+import { apiFetch } from '@/lib/api';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -31,7 +32,7 @@ export default function Login() {
     if (Object.keys(er).length) return;
     setBusy(true);
     try {
-      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const res = await apiFetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'login', email, password }) });
       const data = await res.json();
       if (res.ok) { finish(data.user); return; }
@@ -53,7 +54,7 @@ export default function Login() {
       ? { email: 'admin@codeverse.demo', password: 'admin123' }
       : { email: 'student@codeverse.demo', password: 'student123' };
     try {
-      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const res = await apiFetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'login', ...creds }) });
       const data = await res.json();
       if (res.ok) { finish(data.user); return; }

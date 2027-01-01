@@ -1,4 +1,5 @@
 'use client';
+import { apiFetch } from '@/lib/api';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -17,7 +18,7 @@ export default function VerifyEmail() {
     if (!/^\d{6}$/.test(code.trim())) { toast('Enter the 6-digit code.', 'error'); return; }
     setBusy(true);
     try {
-      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const res = await apiFetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'verify', email, code }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Verification failed.');
@@ -29,7 +30,7 @@ export default function VerifyEmail() {
     setBusy(false);
   }
   async function resend() {
-    const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    const res = await apiFetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'resend', email }) });
     const data = await res.json();
     if (res.ok) {

@@ -1,4 +1,5 @@
 'use client';
+import { apiFetch } from '@/lib/api';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -23,7 +24,7 @@ export default function Reset() {
     if (password !== confirm) { toast('Passwords do not match.', 'error'); return; }
     setBusy(true);
     try {
-      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const res = await apiFetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'reset', email, code, password }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Reset failed.');
