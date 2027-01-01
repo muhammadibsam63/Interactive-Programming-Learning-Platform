@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { worlds, courses, missions, games, totalLessons } from '@/lib/data';
 import { CourseCard } from '@/components/Cards';
 import { Reveal } from '@/components/Chrome';
+import ScrollStory from '@/components/ScrollStory';
 
 const Galaxy3D = dynamic(() => import('@/components/Galaxy3D'), { ssr: false, loading: () => <div className="hero-fallback" /> });
 
@@ -78,10 +79,13 @@ export default function Home() {
         <div className="scroll-hint"><span>SCROLL</span><i /></div>
       </section>
 
+      {/* CHAPTER — THE TRANSFORMATION (scroll story) */}
+      <ScrollStory />
+
       {/* CHAPTER 02 — THE WORLDS */}
       <section className="section">
         <div className="wrap">
-          <p className="chapter-num gs-reveal">01 — THE DISCOVERY</p>
+          <p className="chapter-num gs-reveal">02 — THE DISCOVERY</p>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
             <h2 className="h-lg gs-reveal" style={{ maxWidth: 640 }}>Eight worlds. <span className="grad-text">One universe</span> of code.</h2>
             <Link href="/universe" className="btn btn-ghost gs-reveal">Open the Universe Map</Link>
@@ -106,7 +110,7 @@ export default function Home() {
       <section className="section" style={{ background: 'linear-gradient(180deg,transparent,rgba(11,16,37,.6),transparent)' }}>
         <div className="wrap grid g2" style={{ alignItems: 'center', gap: 56 }}>
           <div className="gs-reveal">
-            <p className="chapter-num">02 — THE LEARNING REVOLUTION</p>
+            <p className="chapter-num">03 — THE LEARNING REVOLUTION</p>
             <h2 className="h-lg mt-s">Lessons you can <span className="grad-text">touch, run</span> and conquer.</h2>
             <p className="lead mt-m">Every lesson pairs a clear explanation with real code, a hands-on exercise and a quiz.
               English and Roman Urdu, side by side. Earn XP, keep your streak alive and unlock certificates.</p>
@@ -147,7 +151,7 @@ counter.value();      // 2 — the closure remembers`}</pre>
       {/* FEATURED COURSES */}
       <section className="section">
         <div className="wrap">
-          <p className="chapter-num gs-reveal">03 — CHOOSE YOUR PATH</p>
+          <p className="chapter-num gs-reveal">04 — CHOOSE YOUR PATH</p>
           <h2 className="h-lg gs-reveal mt-s">Featured <span className="grad-text">expeditions</span></h2>
           <div className="grid g3 mt-l">
             {courses.slice(0, 6).map((c, i) => <Reveal key={c.slug} delay={i * 0.07}><CourseCard course={c} /></Reveal>)}
@@ -171,7 +175,7 @@ counter.value();      // 2 — the closure remembers`}</pre>
             </div>
           </div>
           <div className="gs-reveal" style={{ order: 1 }}>
-            <p className="chapter-num">04 — THE INTELLIGENCE</p>
+            <p className="chapter-num">05 — THE INTELLIGENCE</p>
             <h2 className="h-lg mt-s">An AI mentor that <span className="grad-text">speaks your language.</span></h2>
             <p className="lead mt-m">Ask in English or Roman Urdu. Get explanations, debugging help, code reviews,
               challenges and interview practice — with real code examples, not generic answers.</p>
@@ -183,7 +187,7 @@ counter.value();      // 2 — the closure remembers`}</pre>
       {/* CHAPTER 05/06 — CREATION + CHALLENGE */}
       <section className="section" style={{ background: 'linear-gradient(180deg,transparent,rgba(11,16,37,.6),transparent)' }}>
         <div className="wrap">
-          <p className="chapter-num gs-reveal">05 — THE CREATION &amp; THE CHALLENGE</p>
+          <p className="chapter-num gs-reveal">06 — THE CREATION &amp; THE CHALLENGE</p>
           <h2 className="h-lg gs-reveal mt-s" style={{ maxWidth: 720 }}>Build in the Code Lab. <span className="grad-text">Prove it in the Arena.</span></h2>
           <div className="grid g3 mt-l">
             {[
@@ -207,7 +211,7 @@ counter.value();      // 2 — the closure remembers`}</pre>
       {/* EVOLUTION */}
       <section className="section">
         <div className="wrap center">
-          <p className="chapter-num gs-reveal">06 — YOUR EVOLUTION</p>
+          <p className="chapter-num gs-reveal">07 — YOUR EVOLUTION</p>
           <h2 className="h-lg gs-reveal mt-s">From Explorer to <span className="grad-text">Universe Conqueror</span></h2>
           <div className="grid g4 mt-l" style={{ textAlign: 'left' }}>
             {[['01', 'Explore', 'Pick a world and a learning path that matches your goal.'],
