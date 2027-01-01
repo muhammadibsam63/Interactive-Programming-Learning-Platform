@@ -6,7 +6,10 @@ export default function AuthShell({ title, sub, children }) {
   return (
     <div className="auth-shell">
       <div className="auth-visual">
-        <div className="auth-planet" aria-hidden="true" />
+        <div className="auth-planet" aria-hidden="true"><i className="auth-ring r1" /><i className="auth-ring r2" /><i className="auth-moon m1" /><i className="auth-moon m2" /></div>
+        <span className="auth-float-chip c1 mono">const future = await learn()</span>
+        <span className="auth-float-chip c2 mono">&lt;Universe /&gt;</span>
+        <span className="auth-float-chip c3 mono">+120 XP</span>
         <div style={{ position: 'relative', zIndex: 2 }}>
           <Logo />
           <h2 className="h-lg" style={{ marginTop: 26, maxWidth: 480 }}>

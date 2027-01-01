@@ -27,7 +27,7 @@ export function Nav() {
     return () => window.removeEventListener('scroll', on);
   }, []);
   useEffect(() => { setOpen(false); }, [path]);
-  if (path.startsWith('/admin') || path.startsWith('/dashboard')) return null;
+  if (/^\/(admin|dashboard|login|signup|forgot-password|reset-password|verify-email|onboarding)/.test(path)) return null;
   const logout = async () => {
     await apiFetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) }).catch(() => {});
     update((s) => { s.user = null; });
@@ -101,18 +101,24 @@ export function Footer() {
             <Link href="/blog">Blog</Link><Link href="/pricing">Pricing</Link>
             <Link href="/faq">FAQ</Link><Link href="/contact">Contact</Link></div>
         </div>
-        <div className="footer-giant" aria-hidden="true">CODEVERSE X</div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} CODEVERSE X — Enter the Universe.</span>
-          <span>Designed &amp; Engineered by <b style={{ color: '#fff' }}>Md. Ibsam</b></span>
-          <span>
-            <a href="mailto:muhammadibsam63@gmail.com" style={{ display: 'inline', padding: 0 }}>muhammadibsam63@gmail.com</a>{' · '}
-            <a href="https://wa.me/923228742404" target="_blank" rel="noreferrer" style={{ display: 'inline', padding: 0 }}>WhatsApp +92 322 8742404</a>{' · '}
-            <a href="https://instagram.com/muhammad_ibsam_09" target="_blank" rel="noreferrer" style={{ display: 'inline', padding: 0 }}>@muhammad_ibsam_09</a>
-          </span>
+        <div className="footer-contact">
+            <div className="footer-socials">
+              <a className="social-btn" href="https://instagram.com/muhammad_ibsam_09" target="_blank" rel="noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+              <a className="social-btn" href="https://wa.me/923228742404" target="_blank" rel="noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
+              <a className="social-btn" href="mailto:muhammadibsam63@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></a>
+            </div>
+            <div className="footer-rows">
+              <a href="mailto:muhammadibsam63@gmail.com"><span>✉</span>muhammadibsam63@gmail.com</a>
+              <a href="https://wa.me/923228742404" target="_blank" rel="noreferrer"><span>◉</span>WhatsApp · 03228742404</a>
+              <a href="https://instagram.com/muhammad_ibsam_09" target="_blank" rel="noreferrer"><span>◎</span>Instagram · @muhammad_ibsam_09</a>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>© {new Date().getFullYear()} CODEVERSE X — Enter the Universe.</span>
+            <span className="footer-credit">Designed &amp; Engineered by <b>Md. Ibsam</b><img src="/signature.svg" alt="Md. Ibsam signature" className="footer-sign" /></span>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
   );
 }
 
@@ -223,4 +229,36 @@ export function tiltProps() {
       e.currentTarget.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
     },
   };
+}
+
+export function MotionFX() {
+  const path = usePathname();
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bar = document.createElement('div'); bar.className = 'scroll-progress'; document.body.appendChild(bar);
+    const onScroll = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`; };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+    if (reduced) return () => { window.removeEventListener('scroll', onScroll); bar.remove(); };
+    let io, raf;
+    const t = setTimeout(() => {
+      const els = document.querySelectorAll('main .glass, main .card, main .section h2, main .page-head h1, main .chapter-num, main .code-window, main .table-wrap, main .stat-num, main .world-card, main .accordion, main .demo-card');
+      io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('fx-in'); io.unobserve(e.target); } }), { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+      els.forEach((el, i) => { if (!el.classList.contains('fx-in')) { el.classList.add('fx'); el.style.setProperty('--fxd', `${(i % 6) * 0.07}s`); io.observe(el); } });
+      document.querySelectorAll('[data-count]').forEach((el) => {
+        const target = +el.dataset.count; const io2 = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io2.disconnect(); const t0 = performance.now(); const tick = (now) => { const k = Math.min(1, (now - t0) / 1400); el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }, { threshold: 0.4 }); io2.observe(el);
+      });
+    }, 60);
+    const fine = window.matchMedia('(pointer:fine)').matches;
+    const onMove = (e) => {
+      if (!fine) return;
+      const card = e.target.closest?.('.card,.world-card,.demo-card');
+      document.querySelectorAll('.fx-tilt').forEach((el) => { if (el !== card) { el.classList.remove('fx-tilt'); el.style.transform = ''; } });
+      if (card) { const r = card.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; card.classList.add('fx-tilt'); card.style.setProperty('--mx', `${x * 100}%`); card.style.setProperty('--my', `${y * 100}%`); card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 7}deg) rotateY(${(x - 0.5) * 9}deg) translateY(-5px)`; }
+      const btn = e.target.closest?.('.btn-primary');
+      if (btn) { const r = btn.getBoundingClientRect(); btn.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`); }
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => { clearTimeout(t); cancelAnimationFrame(raf); io?.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('pointermove', onMove); bar.remove(); };
+  }, [path]);
+  return null;
 }

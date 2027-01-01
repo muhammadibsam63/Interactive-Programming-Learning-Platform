@@ -227,7 +227,7 @@ function Stage({ p }) {
         <div className="sc-card" style={{
           transform: `translate(-50%,-50%) rotateY(${tiltY}deg) rotateX(${tiltX}deg) scale(${cardScale})`,
           boxShadow: `0 ${30 + 26 * cssIn}px ${70 + 40 * cssIn}px rgba(0,0,0,.62), 0 0 ${34 + 46 * cssIn}px ${glow(0.22)}, inset 0 1px 0 rgba(255,255,255,.22)`,
-          background: `linear-gradient(165deg, rgba(255,255,255,${0.03 + 0.07 * cssIn}), rgba(255,255,255,.015) 55%), linear-gradient(200deg, ${glow(cssIn > 0.5 ? 0.16 : 0.05)}, transparent 60%), #0c1020`,
+          background: `linear-gradient(165deg, rgba(255,255,255,${0.55 + 0.25 * cssIn}), rgba(255,255,255,.35) 55%), linear-gradient(200deg, ${glow(cssIn > 0.5 ? 0.20 : 0.07)}, transparent 60%), #f7f3ff`,
           borderColor: e > 0.5 ? 'rgba(249,115,22,.4)' : undefined,
         }}>
           <div className="sc-card-shine" style={{ opacity: 0.1 + 0.35 * cssIn, transform: `translateX(${-60 + ((p * 37) % 160)}%) skewX(-18deg)` }} />

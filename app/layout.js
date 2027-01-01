@@ -1,6 +1,6 @@
 import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { Nav, Footer, Toasts, Preloader, ErrorBoundary } from '@/components/Chrome';
+import { Nav, Footer, Toasts, Preloader, ErrorBoundary, MotionFX } from '@/components/Chrome';
 
 const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="notranslate" translate="no">
       <body className={`${grotesk.variable} ${inter.variable} ${mono.variable}`}>
-        <Preloader />
+        <Preloader /><MotionFX />
         <Nav />
         <main><ErrorBoundary>{children}</ErrorBoundary></main>
         <Footer />

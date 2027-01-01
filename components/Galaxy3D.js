@@ -27,7 +27,7 @@ export default function Galaxy3D({ onHover }) {
         mount.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x03030a, 0.016);
+        scene.fog = new THREE.FogExp2(0xf4f1ea, 0.011);
         const camera = new THREE.PerspectiveCamera(52, mount.clientWidth / mount.clientHeight, 0.1, 220);
         camera.position.set(0, 3.4, 30); // cinematic intro start, dollies in
 
@@ -49,27 +49,27 @@ export default function Galaxy3D({ onHover }) {
                          mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
             void main(){
               float n = noise(vP*1.6 + uTime*0.012) * 0.6 + noise(vP*4.2) * 0.3 + noise(vP*10.0) * 0.18;
-              vec3 deep = vec3(0.05,0.04,0.18); vec3 mid = vec3(0.32,0.16,0.72);
-              vec3 hi = vec3(0.13,0.83,0.93); vec3 land = vec3(0.55,0.30,0.95);
+              vec3 deep = vec3(0.36,0.22,0.72); vec3 mid = vec3(0.66,0.55,0.98);
+              vec3 hi = vec3(0.55,0.95,1.0); vec3 land = vec3(0.98,0.72,0.92);
               vec3 col = mix(deep, mid, smoothstep(0.25,0.62,n));
               col = mix(col, land, smoothstep(0.60,0.78,n));
               col += hi * smoothstep(0.80,0.95,n) * 0.8;
               float bands = sin(vP.y*2.6 + n*5.0) * 0.05; col += bands;
               vec3 lightDir = normalize(vec3(0.7,0.45,0.8));
               float diff = max(dot(normalize(vN), lightDir), 0.0);
-              col *= 0.28 + diff * 1.15;
+              col *= 0.62 + diff * 0.75; col += vec3(0.22,0.20,0.24);
               float fres = pow(1.0 - abs(normalize(vN).z), 2.6);
               col += vec3(0.45,0.25,0.95) * fres * 1.1;
               gl_FragColor = vec4(col, 1.0);
             }`,
         });
-        const planet = new THREE.Mesh(new THREE.SphereGeometry(4.6, 72, 72), planetMat);
-        planet.position.set(3.4, 0.2, -2);
+        const planet = new THREE.Mesh(new THREE.SphereGeometry(4.15, 96, 96), planetMat);
+        planet.position.set(5.6, 0.35, -2.4);
         scene.add(planet);
 
         // Atmosphere glow shell
         const atmo = new THREE.Mesh(
-          new THREE.SphereGeometry(5.15, 48, 48),
+          new THREE.SphereGeometry(4.65, 64, 64),
           new THREE.ShaderMaterial({
             transparent: true, blending: THREE.AdditiveBlending, side: THREE.BackSide, depthWrite: false,
             vertexShader: `varying vec3 vN; void main(){ vN = normalize(normalMatrix*normal);
@@ -116,7 +116,7 @@ export default function Galaxy3D({ onHover }) {
           g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
           return new THREE.Points(g, new THREE.PointsMaterial({ color, size, transparent: true, opacity: 0.9, sizeAttenuation: true }));
         };
-        const stars1 = mkStars(Math.floor(2400 * quality), 0.09, 42, 0xffffff);
+        const stars1 = mkStars(Math.floor(2400 * quality), 0.09, 42, 0x7c6bb5);
         const stars2 = mkStars(Math.floor(900 * quality), 0.16, 34, 0xa5b4fc);
         scene.add(stars1, stars2);
 
@@ -152,7 +152,7 @@ export default function Galaxy3D({ onHover }) {
           // rocky island (inverted cone) + crystal core + halo ring
           const rock = new THREE.Mesh(
             new THREE.ConeGeometry(0.95, 1.7, 7),
-            new THREE.MeshStandardMaterial({ color: 0x1a2040, roughness: 0.85, metalness: 0.25, flatShading: true })
+            new THREE.MeshStandardMaterial({ color: 0x8f83c4, roughness: 0.85, metalness: 0.25, flatShading: true })
           );
           rock.rotation.x = Math.PI; rock.position.y = -0.55;
           const crystal = new THREE.Mesh(
@@ -168,7 +168,12 @@ export default function Galaxy3D({ onHover }) {
           const glow = new THREE.PointLight(color, 26, 9); glow.position.y = 0.6;
           const hit = new THREE.Mesh(new THREE.SphereGeometry(1.45, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
           hit.userData = { world: w, index: i };
-          group.add(rock, crystal, halo, glow, hit);
+          const platform = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.78, 0.22, 8), new THREE.MeshStandardMaterial({ color: 0x232a52, roughness: 0.55, metalness: 0.45, flatShading: true, emissive: color, emissiveIntensity: 0.12 }));
+          platform.position.y = 0.08;
+          const shard1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), crystal.material); shard1.position.set(0.72, 0.42, 0.2);
+          const shard2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.15, 0), crystal.material); shard2.position.set(-0.66, 0.78, -0.15);
+          const beacon = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.5, 8), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.55 })); beacon.position.y = 1.25;
+          group.add(rock, platform, crystal, shard1, shard2, beacon, halo, glow, hit);
           scene.add(group);
           pickables.push(hit);
           worldGroups.push({ group, crystal, halo, glow, base, phase: i * 0.9, world: w, lift: 0 });
@@ -177,10 +182,10 @@ export default function Galaxy3D({ onHover }) {
         // Distant structures: wireframe torus knot + small moons
         const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.6, 0.32, 90, 12),
           new THREE.MeshStandardMaterial({ color: 0x3b82f6, wireframe: true, transparent: true, opacity: 0.28 }));
-        knot.position.set(-15, 7.5, -16); scene.add(knot);
+        knot.position.set(-19, 10, -20); scene.add(knot);
         [[-12, -6, -12, 0.7, 0x22d3ee], [15, 8, -14, 0.5, 0xa855f7]].forEach(([x, y, z, r, c]) => {
           const moon = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 28),
-            new THREE.MeshStandardMaterial({ color: 0x141a36, emissive: c, emissiveIntensity: 0.24, roughness: 0.7 }));
+            new THREE.MeshStandardMaterial({ color: 0xd9d2f2, emissive: c, emissiveIntensity: 0.24, roughness: 0.7 }));
           moon.position.set(x, y, z); scene.add(moon);
         });
 

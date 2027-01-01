@@ -55,10 +55,10 @@ export default function Home() {
               <Link href="/learning-paths" className="btn btn-ghost">Explore Learning Paths</Link>
             </div>
             <div className="hero-meta fade-up" style={{ animationDelay: '.65s' }}>
-              <span><b>{worlds.length}</b> Learning Worlds</span>
-              <span><b>{courses.length}</b> Courses</span>
-              <span><b>{totalLessons}</b> Interactive Lessons</span>
-              <span><b>{missions.length + games.length}</b> Missions &amp; Games</span>
+              <span className="hero-stat"><b data-count={worlds.length}>0</b> Learning Worlds</span>
+              <span className="hero-stat"><b data-count={courses.length}>0</b> Courses</span>
+              <span className="hero-stat"><b data-count={totalLessons}>0</b> Interactive Lessons</span>
+              <span className="hero-stat"><b data-count={missions.length + games.length}>0</b> Missions &amp; Games</span>
             </div>
             <p className="small fade-up" style={{ animationDelay: '.8s', color: 'var(--dim)', marginTop: 22 }}>
               Hover a floating world to inspect it — click to travel there.
@@ -79,6 +79,7 @@ export default function Home() {
         <div className="scroll-hint"><span>SCROLL</span><i /></div>
       </section>
 
+      <div className="marquee" aria-hidden="true"><div className="marquee-track">{['HTML','CSS','JAVASCRIPT','REACT','TYPESCRIPT','NODE.JS','EXPRESS','MONGODB','PYTHON','NEXT.JS','GIT','AI'].concat(['HTML','CSS','JAVASCRIPT','REACT','TYPESCRIPT','NODE.JS','EXPRESS','MONGODB','PYTHON','NEXT.JS','GIT','AI']).map((t,i)=><span key={i}>{t}<i>◆</i></span>)}</div></div>
       {/* CHAPTER — THE TRANSFORMATION (scroll story) */}
       <ScrollStory />
 
@@ -170,8 +171,8 @@ counter.value();      // 2 — the closure remembers`}</pre>
                 <div><b>AI Coding Mentor</b><p className="small muted">Teach · Debug · Review · Interview</p></div>
                 <span className="chip cyan" style={{ marginLeft: 'auto' }}>7 Modes</span>
               </div>
-              <div className="msg user" style={{ marginBottom: 14 }}>Jan, closure samjhao example ke sath</div>
-              <div className="msg ai">Bilkul jan. Closure wo function hai jo apni paidaish wali jagah ke variables yaad rakhta hai — jaise ek backpack jo hamesha sath rehta hai…</div>
+              <div className="msg user" style={{ marginBottom: 14 }}>Closure samjhao example ke sath</div>
+              <div className="msg ai">Bilkul. Closure wo function hai jo apni paidaish wali jagah ke variables yaad rakhta hai — jaise ek backpack jo hamesha sath rehta hai…</div>
             </div>
           </div>
           <div className="gs-reveal" style={{ order: 1 }}>
@@ -208,6 +209,19 @@ counter.value();      // 2 — the closure remembers`}</pre>
         </div>
       </section>
 
+      {/* ROAD */}
+      <section className="section road-section">
+        <div className="wrap">
+          <p className="chapter-num gs-reveal">06.5 — THE ROADMAP</p>
+          <h2 className="h-lg gs-reveal mt-s">One road. <span className="grad-text">Every level unlocks the next.</span></h2>
+          <div className="road mt-l">
+            <div className="road-line"><i /></div>
+            {[['HTML','Structure the page'],['CSS','Design the surface'],['JavaScript','Make it alive'],['React','Build components'],['Node + Express','Power the server'],['MongoDB','Store the universe']].map(([t,d],i)=>(
+              <div className="road-node gs-reveal" key={t} style={{transitionDelay:`${i*0.08}s`}}><span className="road-dot">{i+1}</span><b>{t}</b><p className="muted small">{d}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
       {/* EVOLUTION */}
       <section className="section">
         <div className="wrap center">
